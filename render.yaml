@@ -1,0 +1,24 @@
+# Render Blueprint for the backend API.
+# Deploy via: Render Dashboard → New → Blueprint → point at this repo.
+# Secrets (MONGO_URI, JWT_SECRET, CLIENT_URL) are set in the dashboard, not here.
+services:
+  - type: web
+    name: ai-code-snippet-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false # set in dashboard (secret)
+      - key: JWT_SECRET
+        sync: false # set in dashboard (secret)
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_URL
+        sync: false # set in dashboard to your Vercel URL
